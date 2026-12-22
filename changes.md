@@ -1,5 +1,13 @@
 # Changes
 
+## v1.2.0 (2026-12-22): GitHub Pages deployment
+
+- Live at **https://avnsbabu.github.io/cornercrumbbakery/**, served from the `gh-pages` branch.
+- New workflow `.github/workflows/deploy-pages.yml`: on every push to `main` it copies only the
+  public site files (`index.html`, `css/`, `js/`, `assets/`, `IMAGE-CREDITS.md`) to `gh-pages`.
+  Tests and tooling are not published.
+- `.nojekyll` is added so GitHub serves the files as they are.
+
 ## v1.1.1 (2026-12-22): Open every day
 
 - Hours now read **Open every day, 9:00 AM to 8:00 PM CST** in the Visit section, the order form
