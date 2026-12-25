@@ -1,22 +1,39 @@
 // End-to-end smoke tests for the Corner Crumb site.
-// Usage: start the server (npm start), then run: npm test
-// Env: BASE_URL (default http://127.0.0.1:8080/), CHROME_PATH (default macOS Chrome)
+// Usage: npm test. Starts its own server on a temporary copy, so your content is never touched.
+// Env: BASE_URL tests a deployed site instead (admin saving tests are skipped),
+//      CHROME_PATH (default macOS Chrome)
 import puppeteer from "puppeteer-core";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, cpSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { tmpdir } from "node:os";
+import path from "node:path";
 
-const BASE = process.env.BASE_URL || "http://127.0.0.1:8080/";
+const PROJECT = new URL("..", import.meta.url).pathname;
+const PART = process.env.PART; // "site" or "admin"; run.mjs runs both at once
+const PORT = PART === "admin" ? 8098 : 8099;
+let active = PART !== "admin";
+const BASE = process.env.BASE_URL || `http://127.0.0.1:${PORT}/`;
+let server, tmp;
+if (!process.env.BASE_URL) {
+  tmp = mkdtempSync(path.join(tmpdir(), "corner-crumb-"));
+  for (const f of ["index.html", "shop.html", "admin", "css", "js", "data", "assets"]) cpSync(PROJECT + f, path.join(tmp, f), { recursive: true });
+  server = spawn(process.execPath, [PROJECT + "tools/dev-server.mjs"], { env: { ...process.env, SITE_ROOT: tmp, PORT }, stdio: ["ignore", "pipe", "inherit"] });
+  await new Promise((ok, no) => { server.stdout.once("data", ok); server.once("exit", () => no(new Error("test server did not start"))); });
+  process.on("exit", () => { server.kill(); rmSync(tmp, { recursive: true, force: true }); });
+}
 const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const SHOTS = new URL("./screenshots/", import.meta.url).pathname;
 mkdirSync(SHOTS, { recursive: true });
 
 let passed = 0, failed = 0;
 async function test(name, fn) {
+  if (!active) return;
   try { await fn(); passed++; console.log(`  ✓ ${name}`); }
   catch (e) { failed++; console.log(`  ✗ ${name}\n      ${e.message}`); }
 }
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox"] });
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, protocolTimeout: 30000, args: ["--no-sandbox"] });
 const page = await browser.newPage();
 await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
 
@@ -166,7 +183,7 @@ await test("8:30 PM CST shows Closed now", async () => {
 await test("valid order builds a summary with SMS link (input escaped)", async () => {
   await page.type("#f-name", "Test <b>Baker</b>");
   await page.type("#f-phone", "2145550199");
-  await page.select("#f-treat", "Tart");
+  await page.select("#f-treat", "Tarts");
   const ok = await page.$eval("#f-date", (el) => el.min);
   await page.$eval("#f-date", (el, v) => { el.value = v; }, ok);
   await page.select("#f-time", "20:00");
@@ -204,6 +221,9 @@ await test("no console errors and no failed local requests", async () => {
   const relevant = consoleErrors.filter((e) => !/maps|google|gstatic/i.test(e));
   assert(relevant.length === 0, relevant.join("; "));
 });
+
+active = PART !== "site";
+if (active) await import("./admin-shop.mjs").then((m) => m.default({ browser, test, assert, BASE, SHOTS, tmp, readFileSync, writeFileSync, existsSync, path }));
 
 await browser.close();
 console.log(`\n${passed} passed, ${failed} failed. Screenshots in ${SHOTS}\n`);

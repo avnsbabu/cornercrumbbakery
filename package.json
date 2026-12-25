@@ -1,11 +1,11 @@
 {
   "name": "cornercrumbbakery",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Corner Crumb Bakery static website",
   "scripts": {
-    "start": "python3 -m http.server 8080 --bind 127.0.0.1",
-    "test": "node tests/site.test.mjs"
+    "start": "node tools/dev-server.mjs",
+    "test": "node tests/run.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0"

@@ -1,5 +1,29 @@
 # Changes
 
+## v2.0.0 (2026-12-25): Admin, shop, marketing and analytics
+
+### Added
+- **Admin** at `/admin/`: products and prices, orders, shop settings, banners, images and gallery,
+  home page text, baking concepts, business details and hours, Google Analytics, publishing.
+  Edits are a private draft with a preview until published. See `ADMIN.md`.
+- **Shop** (`shop.html`): products by category, sizes, cart, pickup checkout. The order is sent by
+  text or phone call. No online payment.
+- **Marketing**: scrolling announcement bar and rotating photo banners, with optional start and end
+  dates, page placement and pause buttons.
+- **Google Analytics 4**, off until a Measurement ID is entered. Tracks shop, order, call and
+  banner events. No customer details are sent.
+- `tools/dev-server.mjs`: `npm start` now also lets the admin save to the project folder.
+
+### Changed
+- All editable content moved from `index.html` to `data/site.json`; pages render from it.
+- Scripts split into `content`, `analytics`, `banners`, `cart`, `order-form`, `main` and `shop`.
+- The deploy workflow also publishes `shop.html`, `admin/` and `data/`.
+- `npm test` starts its own server on a temporary copy and runs two halves at the same time (30 tests).
+
+### Before going live
+- **Prices are blank** ("Price on request") until set in the admin.
+- Sizes (Each, Dozen, 9-inch tart...) and the two starter banners are sample content to review.
+
 ## v1.2.0 (2026-12-22): GitHub Pages deployment
 
 - Live at **https://avnsbabu.github.io/cornercrumbbakery/**, served from the `gh-pages` branch.
