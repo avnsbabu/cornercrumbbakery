@@ -17,6 +17,8 @@ export default async function ({ browser, test, assert, BASE, SHOTS, tmp, readFi
   // Serves altered site content to one page without touching files
   const withContent = (edit) => async (p) => {
     const content = await (await fetch(BASE + "data/site.json")).json();
+    content.products.forEach((x) => x.options.forEach((o) => (o.price = null)));
+    content.shop.taxPercent = 0;
     edit(content);
     await p.setRequestInterception(true);
     p.on("request", (r) => {
@@ -80,6 +82,32 @@ export default async function ({ browser, test, assert, BASE, SHOTS, tmp, readFi
       for (const v of ["818917067", "81891706712", "0189170671", "8181170671"]) assert((await enter(v))[1], `${url}: accepted ${v}`);
       await ctx.close();
     }
+  });
+  await test("cart: order button is never cut off and the cart scrolls on its own", async () => {
+    const ctx = await fresh(), p = await open("shop.html", { ctx });
+    for (const id of ["cupcakes", "pies", "tarts"]) await p.click(`#p-${id} .buy .btn`);
+    for (const [width, height] of [[1465, 900], [1366, 650], [1000, 768], [1920, 1080]]) {
+      await p.setViewport({ width, height });
+      await p.evaluate(() => { scrollTo(0, 1500); document.querySelector("#cart").scrollTop = 0; });
+      await wait(150);
+      const cut = await p.evaluate(() => {
+        const b = document.querySelector(".cart-submit .btn").getBoundingClientRect(), c = document.querySelector("#cart").getBoundingClientRect();
+        const top = document.elementFromPoint(b.x + b.width / 2, b.bottom - 4);
+        return b.bottom > c.bottom || b.bottom > innerHeight || !top.closest(".cart-submit");
+      });
+      const gap = await p.evaluate(() => Math.abs(document.querySelector("#cart").getBoundingClientRect().bottom - document.querySelector(".cart-submit").getBoundingClientRect().bottom));
+      assert(gap < 2, `text can show below the button at ${width}x${height} (${gap}px gap)`);
+      assert(!cut, `button cut off at ${width}x${height}`);
+    }
+    await p.setViewport({ width: 1366, height: 650 });
+    await p.evaluate(() => scrollTo(0, 1500)); await wait(150);
+    const before = await p.evaluate(() => scrollY), box = await (await p.$("#cart")).boundingBox();
+    await p.mouse.move(box.x + 60, box.y + 60);
+    for (let i = 0; i < 8; i++) { await p.mouse.wheel({ deltaY: 400 }); await wait(60); }
+    const after = await p.evaluate(() => { const c = document.querySelector("#cart"); return { page: scrollY, end: c.scrollTop + c.clientHeight >= c.scrollHeight - 2, moved: c.scrollTop > 0 }; });
+    assert(after.moved && after.end, "cart did not scroll to its end");
+    assert(after.page === before, `page moved by ${after.page - before}px while scrolling the cart`);
+    await ctx.close();
   });
   await test("shop: switched off hides shop links and shows call message", async () => {
     const before = withContent((c) => { c.shop.enabled = false; });

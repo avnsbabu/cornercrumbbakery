@@ -96,17 +96,17 @@
         {
           "id": "each",
           "label": "Each",
-          "price": null
+          "price": 1
         },
         {
           "id": "half-dozen",
           "label": "Half-dozen",
-          "price": null
+          "price": 5
         },
         {
           "id": "dozen",
           "label": "Dozen",
-          "price": null
+          "price": 10
         }
       ]
     },
@@ -124,7 +124,7 @@
         {
           "id": "whole-cake",
           "label": "Whole cake",
-          "price": null
+          "price": 25
         }
       ]
     },

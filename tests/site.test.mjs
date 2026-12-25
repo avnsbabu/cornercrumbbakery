@@ -17,6 +17,11 @@ let server, tmp;
 if (!process.env.BASE_URL) {
   tmp = mkdtempSync(path.join(tmpdir(), "corner-crumb-"));
   for (const f of ["index.html", "shop.html", "order-complete.html", "admin", "css", "js", "data", "assets"]) cpSync(PROJECT + f, path.join(tmp, f), { recursive: true });
+  // Start from blank prices so the tests don't depend on what the bakery currently charges
+  const menu = path.join(tmp, "data/site.json"), content = JSON.parse(readFileSync(menu, "utf8"));
+  content.products.forEach((p) => p.options.forEach((o) => (o.price = null)));
+  content.shop.taxPercent = 0; content.shop.payments = { enabled: false, endpoint: "" };
+  writeFileSync(menu, JSON.stringify(content, null, 2) + "\n");
   server = spawn(process.execPath, [PROJECT + "tools/dev-server.mjs"], { env: { ...process.env, SITE_ROOT: tmp, PORT, STRIPE_SECRET_KEY: "sk_test_fake", STRIPE_API: `http://127.0.0.1:${PORT + 10}/v1` }, stdio: ["ignore", "pipe", "inherit"] });
   await new Promise((ok, no) => { server.stdout.once("data", ok); server.once("exit", () => no(new Error("test server did not start"))); });
   process.on("exit", () => { server.kill(); rmSync(tmp, { recursive: true, force: true }); });

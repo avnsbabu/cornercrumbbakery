@@ -498,3 +498,14 @@ abbr[title] { text-decoration: none; }
 .order-facts { text-align: left; background: var(--cream); border-radius: var(--radius); padding: 1.2rem 1.5rem; margin: 1.5rem 0; }
 .order-facts div { display: grid; grid-template-columns: 90px 1fr; gap: 1rem; padding: .4rem 0; }
 .order-facts dt { color: var(--muted); } .order-facts dd { margin: 0; color: var(--charcoal); font-weight: 400; overflow-wrap: anywhere; }
+
+/* ---------- Cart panel: scrolls by itself, with the order button always in view ---------- */
+@media (min-width: 961px) {
+  .cart { overscroll-behavior: contain; scroll-padding-bottom: 6rem; }
+  .cart::-webkit-scrollbar { width: 10px; }
+  .cart::-webkit-scrollbar-track { margin: var(--radius) 0; }
+  .cart::-webkit-scrollbar-thumb { background: #b9ad9d; border-radius: 99px; border: 2px solid var(--cream); }
+  .cart-submit { position: sticky; bottom: -1.5rem; z-index: 1; margin: 0 -1.5rem; padding: .9rem 1.5rem 1.2rem; background: var(--cream); border-top: 1px solid var(--line); }
+  .cart-submit .btn:hover { transform: none; }
+  .shop-main ~ .to-top { right: auto; left: 1.4rem; } /* keep it off the cart */
+}

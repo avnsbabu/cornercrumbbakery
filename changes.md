@@ -1,5 +1,11 @@
 # Changes
 
+## v2.1.2 (2026-12-25): Cart panel fix
+
+- Fixed: "Review My Order" was cut off at the bottom of the cart. It now stays fully visible there.
+- The cart scrolls separately from the page and shows a scrollbar when there is more to see.
+- The shop's back-to-top button moved to the left so it can't cover the cart.
+
 ## v2.1.1 (2026-12-25): Phone number fix
 
 - Fixed: a phone number typed with the US country code lost its last digit (`18189170671` was saved as
