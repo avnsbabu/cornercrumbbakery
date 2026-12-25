@@ -76,6 +76,11 @@ CC.start(function (c) {
   form.addEventListener("focusin", () => CC.analytics.track("begin_checkout", cartValue()), { once: true });
 
   /* ---------- Checkout ---------- */
+  if (CC.payments.available()) $("#checkout-note").textContent = "Next, pay securely by card with Stripe, or text or call in your order.";
+  if (new URLSearchParams(location.search).get("payment") === "cancelled") {
+    $("#payment-cancelled").hidden = false;
+    $("#cart").scrollIntoView();
+  }
   CC.orderForm(form, {
     check: () => (CC.cart.lines().length ? "" : "Your cart is empty."),
     build: (d, pickup) => {
@@ -87,6 +92,18 @@ CC.start(function (c) {
         summary: [`Corner Crumb order ${ref}`, `Name: ${d.name.trim()}`, `Phone: ${d.phone}`, `Pickup: ${pickup}`, "Items:", ...items,
           `Estimated total: ${t.unpriced ? (t.total ? CC.money(t.total) + " + items to confirm" : "to confirm") : CC.money(t.total)}`,
           ...(d.notes.trim() ? [`Notes: ${d.notes.trim()}`] : [])].join("\n"),
+        // Only offered when every item has a price
+        pay: CC.payments.available() && !t.unpriced && t.total >= 0.5 && {
+          label: `Pay ${CC.money(t.total)} by Card`,
+          start: async () => {
+            const { url } = await CC.payments.checkout({
+              ref, name: d.name, phone: d.phone, date: d.date, time: d.time, notes: d.notes, expectedCents: Math.round(t.total * 100),
+              items: CC.cart.lines().map((l) => ({ id: l.product.id, option: l.option.id, qty: l.qty })),
+            });
+            CC.analytics.track("add_payment_info", { payment_type: "stripe", ...cartValue() });
+            location.href = url;
+          },
+        },
         event: "generate_lead", params: { lead_type: "shop_order", order_ref: ref, ...cartValue() },
       };
     },

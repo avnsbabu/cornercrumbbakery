@@ -57,7 +57,11 @@
     "enabled": true,
     "intro": "Pick your treats, choose a pickup time, and send us your order by text. We confirm every order personally.",
     "taxPercent": 0,
-    "maxPerItem": 50
+    "maxPerItem": 50,
+    "payments": {
+      "enabled": false,
+      "endpoint": ""
+    }
   },
   "categories": [
     {
@@ -531,11 +535,19 @@
       "messages": [
         {
           "id": "t1",
-          "text": "Open {days}, {hours} CST",
+          "text": "Open 7 Days, 9 AM - 8 PM CST",
           "url": "",
           "active": true,
           "start": "",
           "end": ""
+        },
+        {
+          "id": "t-my34dshase",
+          "text": "Happy Christmas and Happy Holidays to all Corner Crumb family",
+          "url": "",
+          "active": true,
+          "start": "2026-12-25",
+          "end": "2027-01-01"
         },
         {
           "id": "t2",

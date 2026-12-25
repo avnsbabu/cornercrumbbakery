@@ -23,7 +23,7 @@ jobs:
       - name: Collect public site files
         run: |
           mkdir -p _site
-          cp -R index.html shop.html admin css data js assets IMAGE-CREDITS.md _site/
+          cp -R index.html shop.html order-complete.html admin css data js assets IMAGE-CREDITS.md _site/
           touch _site/.nojekyll
 
       - name: Push to gh-pages

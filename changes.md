@@ -1,5 +1,17 @@
 # Changes
 
+## v2.1.0 (2026-12-25): Card payments with Stripe
+
+- Pay by card from the cart, on Stripe's hosted checkout page. Texting or calling in an order still works.
+- `stripe/worker.js`: payment server for Cloudflare Workers. It reads prices, tax and pickup rules from the
+  published site and refuses orders that don't match.
+- `order-complete.html` confirms the payment with Stripe before thanking the customer.
+- Admin, Shop settings: turn card payments on, set the payment server address, test the connection.
+- Google Analytics: `add_payment_info` and `purchase` events.
+- `npm start` runs the same payment code with a Stripe test key from `.env`.
+- 37 tests (7 new, using a stand-in for Stripe).
+- Off by default. Setup steps are in `STRIPE.md`.
+
 ## v2.0.0 (2026-12-25): Admin, shop, marketing and analytics
 
 ### Added

@@ -113,6 +113,7 @@ export default async function ({ browser, test, assert, BASE, SHOTS, tmp, readFi
   });
 
   if (!tmp) return;
+  await (await import("./payments.mjs")).default({ test, assert, open, text, fresh, BASE, tmp, readFileSync, writeFileSync, path });
   console.log("\n Admin");
   const live = () => JSON.parse(readFileSync(path.join(tmp, "data/site.json"), "utf8"));
   const original = readFileSync(path.join(tmp, "data/site.json"), "utf8");

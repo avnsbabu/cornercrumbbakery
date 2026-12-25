@@ -158,6 +158,7 @@
   }
 
   /* ================= Validation ================= */
+  const WORKER = /^https:\/\/[\w.-]+\.workers\.dev$/;
   function problems() {
     const c = draft.content, out = [];
     const bad = (where, msg) => out.push({ where, msg });
@@ -169,6 +170,9 @@
     if (!c.hero.image) bad("content", "The top photo is missing.");
     if (c.shop.taxPercent > 30) bad("shop", "Tax percent looks too high.");
     if (!(c.shop.maxPerItem >= 1)) bad("shop", "Most of one item per order must be at least 1.");
+    const pay = c.shop.payments || {};
+    if (pay.endpoint && !WORKER.test(pay.endpoint)) bad("shop", "The payment server address should look like https://corner-crumb-payments.yourname.workers.dev");
+    if (pay.enabled && !pay.endpoint && !isLocal) bad("shop", "Card payments are on, but the payment server address is empty.");
     c.categories.forEach((k) => { if (!k.name.trim()) bad("products", "A category has no name."); });
     c.products.forEach((p) => {
       const n = p.name.trim() || "Unnamed product";
@@ -242,10 +246,28 @@
 
     shop: ["Shop settings", () => {
       const s = draft.content.shop;
-      page("Shop settings", "Customers build a cart, then text or call in the order. No payment is taken online.",
+      s.payments = s.payments || { enabled: false, endpoint: "" }; // content saved before payments existed
+      const result = el("p", { role: "status" });
+      const testConnection = async () => {
+        const at = isLocal ? "/__stripe" : s.payments.endpoint;
+        result.className = ""; result.textContent = "Checking…";
+        try {
+          if (!isLocal && !WORKER.test(at)) throw new Error("Enter the payment server address first.");
+          const res = await fetch(at + "/status").catch(() => { throw new Error("No answer from that address. Check it, and that the payment server is deployed."); });
+          const j = await res.json();
+          if (!res.ok) throw new Error(j.error);
+          result.textContent = j.mode === "live" ? "Connected to Stripe in LIVE mode. Real cards will be charged." : "Connected to Stripe in test mode. No real money moves.";
+        } catch (e) { result.className = "error"; result.textContent = e.message; }
+      };
+      page("Shop settings", "Customers build a cart, then pay by card if you turn that on, or text or call in the order.",
         card(null, grid(field("Shop is open for orders", s, "enabled", { type: "checkbox" }), field("Introduction", s, "intro", { type: "textarea", wide: true }),
           field("Sales tax (%)", s, "taxPercent", { type: "number", step: "0.001", help: "Added to the estimated total. 0 hides the tax line. Many bakery items are tax-exempt in Texas, so check before setting this." }),
           field("Most of one item per order", s, "maxPerItem", { type: "number", min: 1 }))),
+        card("Card payments (Stripe)", el("p", {}, "Customers pay on Stripe's secure page. Paid orders appear in your Stripe dashboard with the items, pickup time and phone number. Carts with an unpriced item can't be paid online."),
+          grid(field("Take card payments", s.payments, "enabled", { type: "checkbox" }),
+            field("Payment server address", s.payments, "endpoint", { trim: true, wide: true, placeholder: "https://corner-crumb-payments.yourname.workers.dev", help: "STRIPE.md explains how to set this up. Never type a Stripe key here: everything on this page is public." })),
+          isLocal && el("p", {}, "On this computer, payments use the test key in your .env file instead of this address."),
+          el("div", { class: "row" }, button("Test connection", testConnection)), result),
         card("Pickup rules", el("p", {}, "Opening hours and order notice are under ", el("a", { href: "#business" }, "Business & hours"), ".")));
     }],
 
@@ -334,7 +356,7 @@
     analytics: ["Google Analytics", () => {
       const a = draft.content.analytics;
       const events = [["page_view", "Someone opens a page (automatic)"], ["view_item_list", "Shop products are shown"], ["add_to_cart / remove_from_cart", "Cart changes, with item and value"], ["view_cart", "Cart is seen with items in it"],
-        ["begin_checkout", "Customer starts the pickup form"], ["generate_lead", "Order summary created (shop or custom order)"], ["order_text_click", "Text My Order is tapped"], ["contact_call", "A phone link is tapped"],
+        ["begin_checkout", "Customer starts the pickup form"], ["generate_lead", "Order summary created (shop or custom order)"], ["add_payment_info", "Customer goes to Stripe to pay"], ["purchase", "Card payment completed, with value"], ["order_text_click", "Text My Order is tapped"], ["contact_call", "A phone link is tapped"],
         ["get_directions", "A map link is tapped"], ["view_promotion / select_promotion", "Banner shown or tapped"], ["filter_treats, view_concept", "Menu filter or baking tab used"]];
       page("Google Analytics", "Reports appear in Google Analytics, not here.",
         card("Connect", grid(field("Measurement ID", a, "measurementId", { placeholder: "G-XXXXXXXXXX", trim: true, help: "In Google Analytics: Admin, then Data streams, then your web stream." }),

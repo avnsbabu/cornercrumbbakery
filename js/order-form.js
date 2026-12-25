@@ -4,7 +4,8 @@
   "use strict";
   const el = CC.el;
 
-  /* opts.build(data, pickup) returns { summary, message, event, params },
+  /* opts.build(data, pickup) returns { summary, message, event, params, pay },
+     where pay is an optional { label, start } that adds a pay-by-card button,
      opts.check() may return an error message that blocks the order */
   CC.orderForm = function (form, opts) {
     const c = CC.content, h = c.hours, E = form.elements;
@@ -75,12 +76,20 @@
       }
       const pickup = `${pretty(data.date)} at ${CC.time12(data.time)} CST`;
       const out = opts.build(data, pickup);
+      const error = el("p", { class: "error", role: "alert" });
+      const pay = out.pay && el("button", { type: "button", class: "btn btn-block", id: "pay-now" }, out.pay.label);
+      if (pay) pay.addEventListener("click", async () => {
+        pay.disabled = true; pay.textContent = "Opening secure checkout…"; error.textContent = "";
+        try { await out.pay.start(); } catch (err) { error.textContent = err.message; pay.disabled = false; pay.textContent = out.pay.label; }
+      });
+      const who = c.business.contact.split(" ")[0];
       success.replaceChildren(
         el("strong", {}, `Almost done, ${data.name.trim().split(" ")[0]}!`),
-        el("p", {}, `${out.message} Send it to ${c.business.contact.split(" ")[0]} by text, or call, and we'll confirm details and pricing. Larger orders may need up to ${h.maxNoticeHours} hours' notice.`),
+        el("p", {}, `${out.message} ${pay ? `Pay now by card, or send it to ${who} by text or phone and pay at pickup.` : `Send it to ${who} by text, or call, and we'll confirm details and pricing.`} Larger orders may need up to ${h.maxNoticeHours} hours' notice.`),
         el("pre", { class: "order-summary" }, out.summary),
+        ...(pay ? [pay, error] : []),
         el("div", { class: "hero-actions" },
-          el("a", { class: "btn", id: "send-sms", href: `sms:${CC.info.tel}?&body=${encodeURIComponent(out.summary)}` }, "Text My Order"),
+          el("a", { class: pay ? "btn btn-ghost" : "btn", id: "send-sms", href: `sms:${CC.info.tel}?&body=${encodeURIComponent(out.summary)}` }, "Text My Order"),
           el("a", { class: "btn btn-ghost", href: "tel:" + CC.info.tel }, "Call " + CC.info.phone)));
       success.hidden = false;
       success.scrollIntoView({ block: "nearest", behavior: CC.reduceMotion ? "auto" : "smooth" });

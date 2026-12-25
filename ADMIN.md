@@ -42,6 +42,9 @@ document.addEventListener("cc:track", (e) => console.log(e.detail.name, e.detail
 
 Never put names, phone numbers or order notes in an event.
 
+## Card payments
+See `STRIPE.md`.
+
 ## Code map
 | File | Purpose |
 |---|---|
@@ -49,10 +52,11 @@ Never put names, phone numbers or order notes in an event.
 | `js/content.js` | Loads content, shared helpers, preview |
 | `js/analytics.js`, `js/banners.js`, `js/cart.js`, `js/order-form.js` | Shared features |
 | `js/main.js`, `js/shop.js` | Home page and shop page |
+| `js/payments.js`, `js/order-complete.js`, `stripe/worker.js` | Card payments |
 | `admin/admin.js` | Admin screens |
 | `admin/publish.js` | Saving to disk or GitHub |
 | `admin/orders.js` | Order book |
 
 ## Needs a server later
-Online card payments, orders arriving in the admin automatically, email confirmations and live stock
+Orders arriving in the admin automatically, email confirmations and live stock
 counts all need a backend or a hosted service such as Square, Stripe or Shopify.

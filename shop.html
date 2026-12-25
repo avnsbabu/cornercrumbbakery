@@ -62,6 +62,7 @@
         <div id="shop-groups"></div>
         <aside id="cart" class="cart" aria-labelledby="cart-title">
           <h2 id="cart-title">Your Cart</h2>
+          <p id="payment-cancelled" class="cart-notice" role="status" hidden>Payment was cancelled and you weren't charged. Your cart is still here.</p>
           <p id="cart-empty">Your cart is empty. Add a treat to get started.</p>
           <ul id="cart-lines"></ul>
           <div id="cart-totals" class="cart-totals" hidden></div>
@@ -100,7 +101,7 @@
               <textarea id="f-notes" name="notes" rows="2" placeholder="Allergies, message on the cake…"></textarea>
             </div>
             <button type="submit" class="btn btn-block">Review My Order</button>
-            <p class="form-note">You'll get a summary to text or call in. No payment is taken online.</p>
+            <p class="form-note" id="checkout-note">You'll get a summary to text or call in. No payment is taken online.</p>
             <div class="form-success" role="status" hidden></div>
           </form>
         </aside>
@@ -124,6 +125,7 @@
   <script src="js/analytics.js"></script>
   <script src="js/banners.js"></script>
   <script src="js/cart.js"></script>
+  <script src="js/payments.js"></script>
   <script src="js/order-form.js"></script>
   <script src="js/shop.js"></script>
 </body>
