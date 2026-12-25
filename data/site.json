@@ -1,0 +1,698 @@
+{
+  "version": 1,
+  "business": {
+    "name": "Corner Crumb Bakery",
+    "contact": "Sai Akunuru",
+    "contactRole": "Founder & Head Baker",
+    "phone": "(818) 675-6640",
+    "street": "1120 Faith Ln",
+    "city": "Anna",
+    "state": "TX"
+  },
+  "hours": {
+    "open": "09:00",
+    "close": "20:00",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minNoticeHours": 4,
+    "maxNoticeHours": 48
+  },
+  "hero": {
+    "text": "Small-batch cupcakes, cakes, pastries, pies and tarts, baked every morning on our little corner of Anna, Texas.",
+    "image": "assets/images/hero-bakery.jpg",
+    "alt": "Trays of freshly baked pain au chocolat and custard tarts"
+  },
+  "values": [
+    {
+      "title": "Baked Fresh Daily",
+      "text": "Ovens on before sunrise. Nothing sits overnight."
+    },
+    {
+      "title": "Made With Love",
+      "text": "Real butter, real vanilla, family recipes, no shortcuts."
+    },
+    {
+      "title": "Simple Ingredients",
+      "text": "Flour, sugar, eggs and butter, sourced as close to home as we can."
+    },
+    {
+      "title": "Your Neighborhood Shop",
+      "text": "A family-run corner bakery since 2020."
+    }
+  ],
+  "story": {
+    "title": "A Little Shop on the Corner",
+    "text": "Corner Crumb started the way the best bakeries do: with a home kitchen, a stack of family recipes and neighbors who kept coming back for \"just one more.\" In 2020 we turned that love of baking into a proper little shop in Anna, Texas.\n\nOur idea is simple. Bake the things we would want to eat, in small batches, with honest ingredients, and serve them with a smile. Whether it's a birthday cake, a box of cookies for the office, or a croissant on a slow Saturday, every order leaves with a little love folded in.",
+    "image": "assets/images/story-kneading.jpg",
+    "alt": "Hands kneading dough on a floured wooden counter"
+  },
+  "shop": {
+    "enabled": true,
+    "intro": "Pick your treats, choose a pickup time, and send us your order by text. We confirm every order personally.",
+    "taxPercent": 0,
+    "maxPerItem": 50,
+    "payments": {
+      "enabled": false,
+      "endpoint": ""
+    }
+  },
+  "categories": [
+    {
+      "id": "cakes",
+      "name": "Cakes & Cupcakes"
+    },
+    {
+      "id": "pastry",
+      "name": "Pastry"
+    },
+    {
+      "id": "cookies",
+      "name": "Cookies, Biscuits & Bars"
+    },
+    {
+      "id": "pies",
+      "name": "Pies & Tarts"
+    }
+  ],
+  "products": [
+    {
+      "id": "cupcakes",
+      "name": "Cupcakes",
+      "tag": "Cupcakes",
+      "category": "cakes",
+      "description": "Moist, tender crumb with a tall swirl of whipped buttercream. Try vanilla bean, double chocolate, red velvet, salted caramel or the seasonal flavor.",
+      "image": "assets/images/cupcakes.jpg",
+      "alt": "Chocolate cupcakes topped with swirls of mocha buttercream",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "each",
+          "label": "Each",
+          "price": 1
+        },
+        {
+          "id": "half-dozen",
+          "label": "Half-dozen",
+          "price": 5
+        },
+        {
+          "id": "dozen",
+          "label": "Dozen",
+          "price": 10
+        }
+      ]
+    },
+    {
+      "id": "celebration-cakes",
+      "name": "Celebration Cakes",
+      "tag": "Cakes",
+      "category": "cakes",
+      "description": "Layer cakes for birthdays, weddings and Tuesdays, filled and frosted by hand. Whole cakes, slices and fully custom designs.",
+      "image": "assets/images/cake.jpg",
+      "alt": "Chocolate drip cake decorated with piped chocolate rosettes",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "whole-cake",
+          "label": "Whole cake",
+          "price": 25
+        }
+      ]
+    },
+    {
+      "id": "pastries-croissants",
+      "name": "Pastries & Croissants",
+      "tag": "Pastry",
+      "category": "pastry",
+      "description": "Laminated by hand over three days for shatter-crisp layers: butter croissants, pain au chocolat, danishes and turnovers.",
+      "image": "assets/images/pastry.jpg",
+      "alt": "Golden, flaky croissants piled on a tray",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "each",
+          "label": "Each",
+          "price": null
+        },
+        {
+          "id": "half-dozen",
+          "label": "Half-dozen",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "name": "Cookies",
+      "tag": "Cookies",
+      "category": "cookies",
+      "description": "Crisp edges, gooey middles. Brown-butter chocolate chip, oatmeal raisin, snickerdoodle and a rotating cookie of the week.",
+      "image": "assets/images/cookies.jpg",
+      "alt": "Chunky chocolate chip cookies with melted chocolate",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "each",
+          "label": "Each",
+          "price": null
+        },
+        {
+          "id": "dozen",
+          "label": "Dozen",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "biscuits-shortbread",
+      "name": "Biscuits & Shortbread",
+      "tag": "Biscuits",
+      "category": "cookies",
+      "description": "Buttery tea biscuits and melt-in-your-mouth shortbread, perfect with coffee. Sold by the half-dozen or in gift tins.",
+      "image": "assets/images/biscuits.jpg",
+      "alt": "A tall stack of golden biscuits beside a glass of milk",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "half-dozen",
+          "label": "Half-dozen",
+          "price": null
+        },
+        {
+          "id": "gift-tin",
+          "label": "Gift tin",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "brownies-bars",
+      "name": "Brownies & Bars",
+      "tag": "Brownies",
+      "category": "cookies",
+      "description": "Dense, fudgy brownies with that crackly top, plus blondies, lemon bars and seasonal crumb bars.",
+      "image": "assets/images/brownies.jpg",
+      "alt": "A stack of fudgy chocolate brownies",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "each",
+          "label": "Each",
+          "price": null
+        },
+        {
+          "id": "half-dozen",
+          "label": "Half-dozen",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "pies",
+      "name": "Pies",
+      "tag": "Pies",
+      "category": "pies",
+      "description": "All-butter flaky crusts with fillings that change with the season: apple, cherry, pecan, pumpkin and peach.",
+      "image": "assets/images/pie.jpg",
+      "alt": "Lattice-topped fruit pie with a slice cut out",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "whole-pie",
+          "label": "Whole pie",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "tarts",
+      "name": "Tarts",
+      "tag": "Tarts",
+      "category": "pies",
+      "description": "Crisp pâte sucrée shells filled with silky ganache, lemon curd, fresh fruit and pastry cream. Mini tarts and 9-inch tarts.",
+      "image": "assets/images/tart.jpg",
+      "alt": "Chocolate ganache tart topped with figs and pistachios",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "mini-tart",
+          "label": "Mini tart",
+          "price": null
+        },
+        {
+          "id": "9-inch-tart",
+          "label": "9-inch tart",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "french-macarons",
+      "name": "French Macarons",
+      "tag": "& Others",
+      "category": "pastry",
+      "description": "Delicate almond shells with chewy centers in pastel flavors like raspberry, pistachio, lavender and salted caramel.",
+      "image": "assets/images/macarons.jpg",
+      "alt": "Pastel French macarons arranged together",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "each",
+          "label": "Each",
+          "price": null
+        },
+        {
+          "id": "half-dozen",
+          "label": "Half-dozen",
+          "price": null
+        },
+        {
+          "id": "dozen",
+          "label": "Dozen",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "donuts",
+      "name": "Donuts",
+      "tag": "& Others",
+      "category": "pastry",
+      "description": "Weekend-only brioche donuts, glazed, filled and sprinkled. Get here early.",
+      "image": "assets/images/donuts.jpg",
+      "alt": "Stacked glazed donuts covered in rainbow sprinkles",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "each",
+          "label": "Each",
+          "price": null
+        },
+        {
+          "id": "half-dozen",
+          "label": "Half-dozen",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "cake-slices-cheesecake",
+      "name": "Cake Slices & Cheesecake",
+      "tag": "& Others",
+      "category": "cakes",
+      "description": "A rotating case of single slices, from berry chantilly to classic New York cheesecake, for when a whole cake is too much.",
+      "image": "assets/images/layer-cake.jpg",
+      "alt": "Slice of vanilla layer cake with fresh raspberries",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "slice",
+          "label": "Slice",
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "molten-lava-cakes",
+      "name": "Molten Lava Cakes",
+      "tag": "& Others",
+      "category": "cakes",
+      "description": "Individual chocolate cakes with a warm, flowing ganache center. Baked to order for dessert boxes and dinner parties.",
+      "image": "assets/images/gallery-lava-cake.jpg",
+      "alt": "Molten chocolate lava cake with a flowing center",
+      "status": "available",
+      "showOnHome": true,
+      "options": [
+        {
+          "id": "each",
+          "label": "Each",
+          "price": null
+        }
+      ]
+    }
+  ],
+  "craft": [
+    {
+      "id": "cupcake",
+      "name": "Cupcake",
+      "title": "The Creaming Method",
+      "concept": "aeration",
+      "text": "Softened butter and sugar are beaten together until pale and fluffy. The sugar crystals cut thousands of tiny air pockets into the fat, and in the oven those pockets expand with steam and leavening to give a light, even crumb.",
+      "steps": [
+        "Cream room-temperature butter and sugar for 3–5 minutes",
+        "Add eggs one at a time to build a stable emulsion",
+        "Alternate dry ingredients and milk, then mix just until combined",
+        "Fill liners ⅔ full and bake at 350°F until the tops spring back"
+      ],
+      "image": "assets/images/gallery-cupcakes.jpg",
+      "alt": "Pink-frosted cupcakes on a marble counter"
+    },
+    {
+      "id": "pastry",
+      "name": "Pastry",
+      "title": "Lamination",
+      "concept": "layers of butter and dough",
+      "text": "A block of cold butter is folded inside dough, then rolled and folded again and again. A croissant can end up with 27 or more butter layers. In a hot oven the water in the butter turns to steam and pushes each layer apart, giving you that honeycomb interior.",
+      "steps": [
+        "Enclose a chilled butter block in yeasted dough",
+        "Roll out and give three \"letter folds,\" resting between each",
+        "Shape, then proof slowly so the butter never melts",
+        "Bake hot (400°F+) for maximum steam lift"
+      ],
+      "image": "assets/images/pastry.jpg",
+      "alt": "Flaky croissants showing many layers"
+    },
+    {
+      "id": "cake",
+      "name": "Cake",
+      "title": "Structure & Tenderness",
+      "concept": "balancing tougheners and tenderizers",
+      "text": "Flour and eggs build structure. Sugar and fat keep it tender. A great layer cake balances the two so it is sturdy enough to stack yet soft enough to melt on the fork. Leveling, a crumb coat and a chill between layers give clean, bakery-sharp edges.",
+      "steps": [
+        "Weigh ingredients for consistent ratios",
+        "Bake in even layers and cool completely",
+        "Level, fill and apply a thin crumb coat, then chill",
+        "Finish with a final coat, piping and decoration"
+      ],
+      "image": "assets/images/about-piping.jpg",
+      "alt": "A baker piping chocolate frosting onto a layer cake"
+    },
+    {
+      "id": "biscuit",
+      "name": "Biscuit",
+      "title": "Cold Fat, Light Hands",
+      "concept": "minimal gluten development",
+      "text": "Biscuits and shortbread stay crumbly and tender when gluten never gets a chance to form. Cold butter is rubbed or cut into flour, and the dough is handled as little as possible. Pockets of cold fat melt in the oven, giving short, sandy layers.",
+      "steps": [
+        "Keep butter very cold and work it into the flour quickly",
+        "Bring the dough together with minimal mixing",
+        "Chill before cutting so shapes hold their edges",
+        "Bake until just golden at the edges"
+      ],
+      "image": "assets/images/biscuits.jpg",
+      "alt": "Stacked golden biscuits"
+    },
+    {
+      "id": "brownie",
+      "name": "Brownie",
+      "title": "Fudgy vs. Cakey",
+      "concept": "fat-to-flour ratio",
+      "text": "More chocolate and butter with less flour gives a fudgy brownie; more flour and leavening gives a cakey one. That shiny, crackly top? Whisk the sugar and eggs vigorously so the sugar dissolves and forms a thin meringue-like skin.",
+      "steps": [
+        "Melt butter and chocolate together gently",
+        "Whisk eggs and sugar hard for a crackly crust",
+        "Fold in flour just until no streaks remain",
+        "Pull from the oven while the center is still slightly soft"
+      ],
+      "image": "assets/images/gallery-brownie-drip.jpg",
+      "alt": "Brownies with chocolate sauce drizzled over them"
+    },
+    {
+      "id": "cookie",
+      "name": "Cookie",
+      "title": "Spread, Chew & Rest",
+      "concept": "sugar and dough hydration",
+      "text": "Brown sugar holds moisture for chew; white sugar helps cookies spread and crisp. Browning the butter adds a nutty, toffee depth, and resting the dough overnight lets the flour hydrate fully for deeper flavor and better texture.",
+      "steps": [
+        "Brown the butter and let it cool slightly",
+        "Mix with brown and white sugar, eggs and vanilla",
+        "Rest the dough 24 hours in the fridge",
+        "Bake until edges set and centers look underdone"
+      ],
+      "image": "assets/images/cookies.jpg",
+      "alt": "Chocolate chip cookies"
+    },
+    {
+      "id": "pie",
+      "name": "Pie",
+      "title": "The Flaky Crust",
+      "concept": "visible butter pieces",
+      "text": "Pea-sized pieces of butter left in the dough flatten into sheets when rolled. In the oven they melt and release steam, separating the dough into flakes. Ice water and rest time keep the crust tender and stop it from shrinking.",
+      "steps": [
+        "Cut cold butter into flour, leaving visible pieces",
+        "Add ice water a spoonful at a time",
+        "Rest at least an hour before rolling",
+        "Vent the top crust and bake on the lowest rack"
+      ],
+      "image": "assets/images/gallery-berry-pies.jpg",
+      "alt": "Two berry pies with lattice crusts"
+    },
+    {
+      "id": "tart",
+      "name": "Tart",
+      "title": "Blind Baking",
+      "concept": "a crisp, sealed shell",
+      "text": "Tart shells are baked before they are filled, weighted with pie weights or beans so the sides stay tall and the base stays flat. A brush of egg wash seals the shell so creamy fillings like curd, ganache and custard never make it soggy.",
+      "steps": [
+        "Press sweet pastry (pâte sucrée) into the tin and chill",
+        "Line with parchment, fill with weights and bake",
+        "Remove weights, egg-wash and bake until golden",
+        "Cool fully, then fill and finish"
+      ],
+      "image": "assets/images/gallery-meringue-tart.jpg",
+      "alt": "Lemon meringue tart with toasted peaks"
+    },
+    {
+      "id": "macaron",
+      "name": "Macaron",
+      "title": "Macaronage",
+      "concept": "controlled deflation",
+      "text": "Almond flour and sugar are folded into meringue until the batter flows \"like lava.\" Too little folding gives lumpy, cracked tops; too much makes them spread flat. Resting the piped shells forms a skin, which gives the signature smooth dome and ruffled \"feet.\"",
+      "steps": [
+        "Whip egg whites to a stiff, glossy meringue",
+        "Fold in sifted almond flour and powdered sugar",
+        "Pipe, tap out air bubbles and rest 30–60 minutes",
+        "Bake low and slow, then mature filled shells overnight"
+      ],
+      "image": "assets/images/gallery-macaron-stack.jpg",
+      "alt": "A stack of colorful macarons"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "assets/images/gallery-black-forest.jpg",
+      "alt": "Black forest cake topped with cherries",
+      "size": "tall"
+    },
+    {
+      "image": "assets/images/gallery-lava-cake.jpg",
+      "alt": "Molten chocolate lava cake on a plate",
+      "size": "normal"
+    },
+    {
+      "image": "assets/images/gallery-berry-pies.jpg",
+      "alt": "Berry lattice pies with fresh fruit",
+      "size": "normal"
+    },
+    {
+      "image": "assets/images/gallery-meringue-tart.jpg",
+      "alt": "Lemon meringue tart",
+      "size": "tall"
+    },
+    {
+      "image": "assets/images/macarons.jpg",
+      "alt": "Pastel macarons",
+      "size": "wide"
+    },
+    {
+      "image": "assets/images/gallery-layered-slice.jpg",
+      "alt": "Layered chocolate cream cake slices",
+      "size": "normal"
+    },
+    {
+      "image": "assets/images/gallery-cupcakes.jpg",
+      "alt": "Pink frosted cupcakes",
+      "size": "normal"
+    },
+    {
+      "image": "assets/images/gallery-brownie-drip.jpg",
+      "alt": "Brownies with chocolate drizzle",
+      "size": "wide"
+    }
+  ],
+  "marketing": {
+    "ticker": {
+      "enabled": true,
+      "secondsPerLoop": 30,
+      "messages": [
+        {
+          "id": "t1",
+          "text": "Open 7 Days, 9 AM - 8 PM CST",
+          "url": "",
+          "active": true,
+          "start": "",
+          "end": ""
+        },
+        {
+          "id": "t-my34dshase",
+          "text": "Happy Christmas and Happy Holidays to all Corner Crumb family",
+          "url": "",
+          "active": true,
+          "start": "2026-12-25",
+          "end": "2027-01-01"
+        },
+        {
+          "id": "t2",
+          "text": "Order ahead: {notice}' notice, depending on quantity",
+          "url": "shop.html",
+          "active": true,
+          "start": "",
+          "end": ""
+        },
+        {
+          "id": "t3",
+          "text": "Custom cakes for birthdays, weddings and Tuesdays",
+          "url": "index.html#order",
+          "active": true,
+          "start": "",
+          "end": ""
+        }
+      ]
+    },
+    "carousel": {
+      "enabled": true,
+      "secondsPerSlide": 6,
+      "banners": [
+        {
+          "id": "shop-pickup",
+          "title": "Order for Pickup",
+          "text": "Fill a box with your favorites and pick it up fresh from the oven.",
+          "image": "assets/images/gallery-black-forest.jpg",
+          "alt": "Black forest cake topped with cherries",
+          "buttonText": "Shop Treats",
+          "url": "shop.html",
+          "placement": "home",
+          "active": true,
+          "start": "",
+          "end": ""
+        },
+        {
+          "id": "custom-cakes",
+          "title": "Planning a Celebration?",
+          "text": "Tell us your theme, flavors and colors and we'll design a cake around them.",
+          "image": "assets/images/about-piping.jpg",
+          "alt": "A baker piping frosting onto a layer cake",
+          "buttonText": "Start a Custom Order",
+          "url": "index.html#order",
+          "placement": "both",
+          "active": true,
+          "start": "",
+          "end": ""
+        }
+      ]
+    }
+  },
+  "analytics": {
+    "enabled": false,
+    "measurementId": "",
+    "debug": false
+  },
+  "images": [
+    {
+      "path": "assets/images/about-piping.jpg",
+      "alt": "A baker piping chocolate frosting onto a layer cake"
+    },
+    {
+      "path": "assets/images/biscuits.jpg",
+      "alt": "A tall stack of golden biscuits beside a glass of milk"
+    },
+    {
+      "path": "assets/images/brownies.jpg",
+      "alt": "A stack of fudgy chocolate brownies"
+    },
+    {
+      "path": "assets/images/cake.jpg",
+      "alt": "Chocolate drip cake decorated with piped chocolate rosettes"
+    },
+    {
+      "path": "assets/images/cookies.jpg",
+      "alt": "Chunky chocolate chip cookies with melted chocolate"
+    },
+    {
+      "path": "assets/images/cupcakes.jpg",
+      "alt": "Chocolate cupcakes topped with swirls of mocha buttercream"
+    },
+    {
+      "path": "assets/images/donuts.jpg",
+      "alt": "Stacked glazed donuts covered in rainbow sprinkles"
+    },
+    {
+      "path": "assets/images/gallery-berry-pies.jpg",
+      "alt": "Two berry pies with lattice crusts"
+    },
+    {
+      "path": "assets/images/gallery-black-forest.jpg",
+      "alt": "Black forest cake topped with cherries"
+    },
+    {
+      "path": "assets/images/gallery-brownie-drip.jpg",
+      "alt": "Brownies with chocolate sauce drizzled over them"
+    },
+    {
+      "path": "assets/images/gallery-cupcakes.jpg",
+      "alt": "Pink-frosted cupcakes on a marble counter"
+    },
+    {
+      "path": "assets/images/gallery-lava-cake.jpg",
+      "alt": "Molten chocolate lava cake with a flowing center"
+    },
+    {
+      "path": "assets/images/gallery-layered-slice.jpg",
+      "alt": "Layered chocolate cream cake slices"
+    },
+    {
+      "path": "assets/images/gallery-macaron-stack.jpg",
+      "alt": "A stack of colorful macarons"
+    },
+    {
+      "path": "assets/images/gallery-meringue-tart.jpg",
+      "alt": "Lemon meringue tart with toasted peaks"
+    },
+    {
+      "path": "assets/images/hero-bakery.jpg",
+      "alt": "Trays of freshly baked pain au chocolat and custard tarts"
+    },
+    {
+      "path": "assets/images/layer-cake.jpg",
+      "alt": "Slice of vanilla layer cake with fresh raspberries"
+    },
+    {
+      "path": "assets/images/macarons.jpg",
+      "alt": "Pastel French macarons arranged together"
+    },
+    {
+      "path": "assets/images/pastry.jpg",
+      "alt": "Golden, flaky croissants piled on a tray"
+    },
+    {
+      "path": "assets/images/pie.jpg",
+      "alt": "Lattice-topped fruit pie with a slice cut out"
+    },
+    {
+      "path": "assets/images/story-kneading.jpg",
+      "alt": "Hands kneading dough on a floured wooden counter"
+    },
+    {
+      "path": "assets/images/tart.jpg",
+      "alt": "Chocolate ganache tart topped with figs and pistachios"
+    }
+  ]
+}
