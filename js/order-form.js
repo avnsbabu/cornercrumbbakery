@@ -29,7 +29,7 @@
 
     const validators = {
       name: (v) => v.trim().length >= 2 || "Please tell us your name.",
-      phone: (v) => v.replace(/\D/g, "").length >= 10 || "Please enter a 10-digit phone number.",
+      phone: (v) => CC.validPhone(v) || "Please enter a valid US phone number, like (818) 555-0123.",
       treat: (v) => v !== "" || "Please choose a treat.",
       date: (v) => {
         if (!v) return "Please pick a pickup date.";
@@ -58,15 +58,13 @@
       E[n].addEventListener("input", () => { if (E[n].closest(".field").classList.contains("has-error")) validate(n); });
     });
     date.addEventListener("change", () => { if (time.value) validate("time"); });
-    phone.addEventListener("input", () => {
-      const d = phone.value.replace(/\D/g, "").slice(0, 10);
-      phone.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d;
-    });
+    phone.addEventListener("input", () => { phone.value = CC.formatPhone(phone.value); });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       success.hidden = true;
       if (names.map(validate).includes(false)) { form.querySelector(".has-error input, .has-error select").focus(); return; }
+      phone.value = CC.formatPhone(phone.value); // in case autofill skipped the typing step
       const data = Object.fromEntries(new FormData(form).entries());
       const blocked = opts.check && opts.check();
       if (blocked) {

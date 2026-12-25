@@ -67,8 +67,9 @@ async function checkout(env, order) {
   const c = await siteContent(env);
   if (!c.shop.enabled || !c.shop.payments || !c.shop.payments.enabled) throw new Refused("Online payment is switched off right now. Please call us to order.", 403);
 
-  const name = clean(order.name, 100), phone = clean(order.phone, 30), notes = clean(order.notes, 450);
-  if (name.length < 2 || phone.replace(/\D/g, "").length < 10) throw new Refused("Please enter your name and phone number.");
+  const name = clean(order.name, 100), digits = clean(order.phone, 30).replace(/\D/g, "").replace(/^1(?=\d)/, ""), notes = clean(order.notes, 450);
+  if (name.length < 2 || !/^[2-9]\d{2}[2-9]\d{6}$/.test(digits)) throw new Refused("Please enter your name and a valid US phone number.");
+  const phone = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
   const pickup = checkPickup(c.hours, order.date, order.time);
 
   if (!Array.isArray(order.items) || !order.items.length || order.items.length > 90) throw new Refused("Your cart is empty.");

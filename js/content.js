@@ -74,6 +74,16 @@
     const [h, m] = hm.split(":").map(Number);
     return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
   };
+  // Digits of a US number without the country code: "+1 818…" and "1818…" become "818…".
+  // Area codes never start with 1, so a leading 1 is always the country code.
+  CC.phoneDigits = (v) => v.replace(/\D/g, "").replace(/^1(?=\d)/, "");
+  CC.validPhone = (v) => /^[2-9]\d{2}[2-9]\d{6}$/.test(CC.phoneDigits(v));
+  // (818) 675-6640. Extra digits are kept, never cut off, so mistakes stay visible.
+  CC.formatPhone = function (v) {
+    const d = CC.phoneDigits(v);
+    if (d.length > 10 || d.length < 4) return d;
+    return d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  };
   CC.isOpenDay = (c, date) => c.hours.days.includes(new Date(date + "T12:00:00Z").getUTCDay());
   CC.money = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
   CC.hasPrice = (o) => typeof o.price === "number" && o.price >= 0;

@@ -62,6 +62,25 @@ export default async function ({ browser, test, assert, BASE, SHOTS, tmp, readFi
     assert(csv.includes(`"'=HYPERLINK(1)"`), "CSV formula not neutralised");
     await ctx.close();
   });
+  await test("phone: country code is dropped and no digit is ever cut off", async () => {
+    const sel = "#f-phone";
+    for (const url of ["shop.html", "index.html"]) {
+      const ctx = await fresh(), p = await open(url, { ctx });
+      if (url === "shop.html") await p.click("#p-cupcakes .buy .btn");
+      const enter = async (v, paste) => {
+        await p.$eval(sel, (i) => { i.value = ""; });
+        if (paste) await p.$eval(sel, (i, x) => { i.value = x; i.dispatchEvent(new Event("input", { bubbles: true })); }, v); else await p.type(sel, v);
+        await p.$eval(sel, (i) => i.dispatchEvent(new Event("blur")));
+        return p.$eval(sel, (i) => [i.value, i.closest(".field").querySelector(".error").textContent]);
+      };
+      for (const v of ["18189170671", "8189170671", "+1 818-917-0671", "1 (818) 917-0671", "818.917.0671"]) for (const paste of [false, true]) {
+        const [shown, err] = await enter(v, paste);
+        assert(shown === "(818) 917-0671" && !err, `${url}: ${v} became "${shown}" ${err}`);
+      }
+      for (const v of ["818917067", "81891706712", "0189170671", "8181170671"]) assert((await enter(v))[1], `${url}: accepted ${v}`);
+      await ctx.close();
+    }
+  });
   await test("shop: switched off hides shop links and shows call message", async () => {
     const before = withContent((c) => { c.shop.enabled = false; });
     const p = await open("shop.html", { before });

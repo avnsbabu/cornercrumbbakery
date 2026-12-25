@@ -1,5 +1,11 @@
 # Changes
 
+## v2.1.1 (2026-12-25): Phone number fix
+
+- Fixed: a phone number typed with the US country code lost its last digit (`18189170671` was saved as
+  `1818917067`). It now becomes `(818) 917-0671` in the cart, the Custom Orders form and card payments.
+- Extra digits are no longer cut off silently. Numbers that aren't valid US numbers show an error.
+
 ## v2.1.0 (2026-12-25): Card payments with Stripe
 
 - Pay by card from the cart, on Stripe's hosted checkout page. Texting or calling in an order still works.

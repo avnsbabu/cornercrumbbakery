@@ -76,11 +76,13 @@ export default async function ({ test, assert, open, text, fresh, BASE, tmp, rea
   });
   await test("server rejects changed prices, bad carts, bad times and other websites", async () => {
     assert((await post(order())).url, "valid order refused");
+    await post(order({ phone: "18189170671" }));
+    assert(last.get("metadata[customer_phone]") === "(818) 917-0671", "country code not handled: " + last.get("metadata[customer_phone]"));
     const cases = {
       "lower total": [{ expectedCents: 1 }, 409], "sold out": [{ items: [{ id: "celebration-cakes", option: "whole-cake", qty: 1 }] }, 409],
       unpriced: [{ items: [{ id: "pies", option: "whole-pie", qty: 1 }] }, 400], negative: [{ items: [{ id: "cupcakes", option: "each", qty: -1 }] }, 400],
       fraction: [{ items: [{ id: "cupcakes", option: "each", qty: 0.5 }] }, 400], "too many": [{ items: [{ id: "cupcakes", option: "each", qty: 51 }] }, 400],
-      empty: [{ items: [] }, 400], "past date": [{ date: "2020-01-01" }, 400], "after closing": [{ time: "23:00" }, 400], "no phone": [{ phone: "" }, 400],
+      empty: [{ items: [] }, 400], "past date": [{ date: "2020-01-01" }, 400], "after closing": [{ time: "23:00" }, 400], "no phone": [{ phone: "" }, 400], "short phone": [{ phone: "1818917067" }, 400],
     };
     for (const [name, [change, code]] of Object.entries(cases)) {
       const r = await post(order(change));
